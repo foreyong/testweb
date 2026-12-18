@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蓝海日报 · 二维码测试站</title>
+<style>
+  :root{
+    --blue-900:#0e2a47;
+    --blue-800:#123a5e;
+    --blue-700:#1b4f86;
+    --blue-600:#2567a8;
+    --blue-500:#2f6fb3;
+    --blue-300:#8fb9e4;
+    --blue-200:#b9d5f0;
+    --blue-100:#dceaf8;
+    --blue-50:#f2f8ff;
+    --border-soft:#7fb0dd;
+    --border-soft-2:#9ec4ea;
+    --paper:#fbfdff;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--blue-900);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 8% -8%, #e9f3ff 0%, transparent 60%),
+      linear-gradient(180deg,#eef6ff 0%, #dfeefb 100%);
+    padding-bottom:120px;
+  }
+
+  /* 五大板块统一的双重蓝边框 */
+  .double-box{
+    border:4px double var(--border-soft);
+    border-radius:14px;
+    background:linear-gradient(180deg,#ffffff 0%, #f6fbff 100%);
+    box-shadow:0 6px 20px rgba(47,111,179,.12);
+  }
+
+  /* ========== 上板块：标题栏 ========== */
+  .masthead{
+    position:sticky;
+    top:12px;
+    z-index:50;
+    max-width:1200px;
+    margin:0 auto;
+    padding:14px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .brand{ line-height:1.25; }
+  .brand h1{
+    margin:0;
+    font-size:24px;
+    letter-spacing:2px;
+    color:var(--blue-700);
+  }
+  .brand .tagline{
+    font-size:12px;
+    color:var(--blue-500);
+    letter-spacing:1px;
+  }
+  .quicknav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .quicknav a{
+    text-decoration:none;
+    color:var(--blue-700);
+    font-size:14px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:#eaf3ff;
+    border:1px solid var(--blue-200);
+    transition:.18s ease;
+  }
+  .quicknav a:hover{
+    background:var(--blue-500);
+    color:#fff;
+    border-color:var(--blue-500);
+    transform:translateY(-1px);
+  }
+
+  /* ========== 主布局：左 / 中 / 右 ========== */
+  .layout{
+    max-width:1200px;
+    margin:18px auto 0;
+    padding:0 12px;
+    display:grid;
+    grid-template-columns:1fr 2.4fr 1fr;
+    gap:16px;
+    align-items:start;
+  }
+
+  /* 左板块：大边框内分成 1:2:1 的小框 */
+  .left-col{
+    height:760px;
+    padding:12px;
+    display:grid;
+    grid-template-rows:1fr 2fr 1fr;
+    gap:12px;
+  }
+  .left-col .panel{
+    border:1px solid var(--border-soft);
+    border-radius:10px;
+    background:#f7fbff;
+    padding:12px;
+    overflow:hidden;
+  }
+  .panel h3{
+    margin:0 0 8px;
+    font-size:14px;
+    color:var(--blue-700);
+    padding-bottom:6px;
+    border-bottom:1px dashed var(--blue-300);
+  }
+  .panel p{
+    margin:0;
+    font-size:12.5px;
+    line-height:1.7;
+    color:#33587f;
+  }
+  .panel .big-num{
+    font-size:34px;
+    font-weight:700;
+    color:var(--blue-600);
+    line-height:1.1;
+  }
+
+  /* 中部板块：报纸排布 */
+  .center-col{
+    min-height:760px;
+    padding:22px 26px;
+  }
+  .center-col .newspaper-head{
+    text-align:center;
+    border-bottom:3px double var(--blue-200);
+    padding-bottom:12px;
+    margin-bottom:16px;
+  }
+  .center-col .newspaper-head h2{
+    margin:0;
+    font-size:30px;
+    letter-spacing:4px;
+    color:var(--blue-800);
+  }
+  .center-col .newspaper-head p{
+    margin:6px 0 0;
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--blue-500);
+  }
+  .newspaper{
+    column-count:2;
+    column-gap:30px;
+    column-rule:1px solid var(--blue-200);
+    text-align:justify;
+    font-size:14.5px;
+    line-height:1.95;
+    color:#23486e;
+  }
+  .newspaper h3{
+    margin:0 0 8px;
+    font-size:18px;
+    color:var(--blue-700);
+    break-after:avoid;
+  }
+  .newspaper p{
+    margin:0 0 14px;
+    text-indent:2em;
+  }
+  .newspaper p.dropcap{ text-indent:0; }
+  .newspaper p.dropcap::first-letter{
+    float:left;
+    font-size:44px;
+    line-height:.86;
+    padding:5px 8px 0 0;
+    color:var(--blue-600);
+    font-weight:700;
+  }
+
+  /* 右板块：大边框内分成 2:3 的小框 */
+  .right-col{
+    height:760px;
+    padding:12px;
+    display:grid;
+    grid-template-rows:2fr 3fr;
+    gap:12px;
+  }
+  .right-col .panel{
+    border:1px solid var(--border-soft);
+    border-radius:10px;
+    background:#f7fbff;
+    padding:12px;
+    overflow:hidden;
+  }
+  .right-col ul{
+    margin:0;
+    padding-left:16px;
+    font-size:12.5px;
+    line-height:1.9;
+    color:#33587f;
+  }
+
+  /* ========== 下板块：滚动弹出 ========== */
+  .bottom-panel{
+    position:fixed;
+    left:50%;
+    bottom:14px;
+    transform:translate(-50%, 130%);
+    width:min(1200px, calc(100% - 24px));
+    z-index:60;
+    padding:14px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .bottom-panel.show{ transform:translate(-50%, 0); }
+  .bottom-panel .bp-title{
+    font-size:13px;
+    color:var(--blue-700);
+    letter-spacing:1px;
+    white-space:nowrap;
+  }
+  .bottom-panel .bp-title b{ font-size:15px; }
+
+  @media (max-width:900px){
+    .layout{ grid-template-columns:1fr; }
+    .left-col,.right-col{ height:auto; }
+    .left-col{ grid-template-rows:auto; }
+    .right-col{ grid-template-rows:auto; }
+    .newspaper{ column-count:1; }
+    .bottom-panel{ transform:translate(-50%, 140%); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 上板块：标题栏 -->
+  <header class="masthead double-box">
+    <div class="brand">
+      <h1>蓝海日报</h1>
+      <div class="tagline">二维码测试站 · 纯 CSS 样式实验</div>
+    </div>
+    <nav class="quicknav">
+      <a href="#headline">头条</a>
+      <a href="#observe">观察</a>
+      <a href="#campus">校园</a>
+      <a href="#event">活动</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <!-- 主布局 -->
+  <main class="layout">
+
+    <!-- 左板块：1:2:1 -->
+    <aside class="left-col double-box">
+      <section class="panel">
+        <h3>快讯</h3>
+        <p>本站为二维码跳转测试页，所有内容均为示例。</p>
+      </section>
+      <section class="panel">
+        <h3>本周数据</h3>
+        <div class="big-num">128</div>
+        <p>累计访问示例 · 蓝色主题 · 盒子模型演示</p>
+      </section>
+      <section class="panel">
+        <h3>提示</h3>
+        <p>向下滚动页面，底部板块会自动弹出。</p>
+      </section>
+    </aside>
+
+    <!-- 中部板块：报纸排版 -->
+    <article class="center-col double-box">
+      <div class="newspaper-head" id="headline">
+        <h2>二维码实验特刊</h2>
+        <p>2026 · 测试版 · 仅用于样式与跳转实验</p>
+      </div>
+
+      <div class="newspaper">
+        <h3 id="observe">观察</h3>
+        <p class="dropcap">蓝色是一种安静的颜色，它让页面显得干净而有序。这份测试页面把页面拆成上、下、左、中、右五个板块，每个板块都使用柔和的蓝色双边框，左、右两侧再向内拆分成单边框的小盒，用来验证盒子模型的排布效果。</p>
+        <p>本页没有连接任何外部资源，全部样式都写在同一个文件里，因此可以脱机打开。你可以把它上传到 GitHub Pages，或者放到任意静态服务器，再用二维码扫码访问，作为跳转实验的测试目标。</p>
+
+        <h3 id="campus">校园</h3>
+        <p>在校园里，二维码通常被用来做活动入口、资料下载和公告跳转。为了能统计扫码次数，二维码需要指向一个会先计数再跳转的地址，而不是直接指向目标网页。这正是二维码脚本所做的事情。</p>
+        <p>当手机扫到二维码后，浏览器会打开中转地址，服务器记录一次访问，然后返回 302 跳转到本页面。这样每次扫码都会被累计，方便观察扫码量的变化。</p>
+
+        <h3 id="event">活动</h3>
+        <p>活动板块的内容可以自由替换，页面本身不依赖任何外部脚本或字体文件。蓝色双边框、单边框小盒、报纸分栏和滚动弹出的底部面板，构成了这个测试站的几个关键视觉点。</p>
+        <p>如果后续想把它变成正式页面，只需替换文字和配色即可，结构可以继续沿用。报纸的正文使用了 CSS 多列排版，并配合首字下沉，营造出类似刊物的阅读感。</p>
+
+        <h3 id="contact">联系</h3>
+        <p>本页面仅用于测试。若二维码扫码后能正确打开此页，并能在中转脚本的统计页看到访问次数增加，就说明整个链路已经打通。</p>
+        <p>下一步可以把它上传到 GitHub，通过 GitHub Pages 获得一个公网地址，再让二维码指向这个地址做验证。</p>
+      </div>
+    </article>
+
+    <!-- 右板块：2:3 -->
+    <aside class="right-col double-box">
+      <section class="panel">
+        <h3>热门标签</h3>
+        <ul>
+          <li>二维码测试</li>
+          <li>蓝色主题</li>
+          <li>盒子模型</li>
+          <li>报纸排版</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h3>实验说明</h3>
+        <ul>
+          <li>上板块：标题栏与快速跳转</li>
+          <li>左板块：1:2:1 三等分小盒</li>
+          <li>右板块：2:3 两等分小盒</li>
+          <li>中板块：多列报纸排布</li>
+          <li>下板块：滚动时弹出</li>
+        </ul>
+        <p style="margin-top:10px;font-size:12px;line-height:1.7;color:#33587f;">
+          全部小盒使用单边框，五个大板块使用双边框。
+        </p>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- 下板块：滚动弹出，内容与上板块快速跳转一致 -->
+  <footer class="bottom-panel double-box" id="bottomPanel">
+    <div class="bp-title"><b>快速跳转</b></div>
+    <nav class="quicknav">
+      <a href="#headline">头条</a>
+      <a href="#observe">观察</a>
+      <a href="#campus">校园</a>
+      <a href="#event">活动</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </footer>
+
+  <script>
+    (function () {
+      var panel = document.getElementById('bottomPanel');
+      var shown = false;
+      function onScroll() {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        var shouldShow = y > 120;
+        if (shouldShow !== shown) {
+          shown = shouldShow;
+          panel.classList.toggle('show', shouldShow);
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+</body>
+</html>
